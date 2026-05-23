@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komo Voice Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="view active">
+            <div class="glass-panel auth-panel">
+                <div class="brand">
+                    <img src="/static/logo.png" alt="Komo Logo" class="brand-logo">
+                    <h2>Komo</h2>
+                </div>
+                <p class="subtitle">Log in to access your intelligent assistant</p>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                
+                <div class="auth-buttons">
+                    <button class="btn primary" onclick="login()">Login</button>
+                    <button class="btn secondary" onclick="register()">Register</button>
+                </div>
+                <div id="auth-error" class="error-text"></div>
+            </div>
+        </div>
+
+        <!-- Main Chat View -->
+        <div id="chat-view" class="view hidden">
+            <div class="sidebar glass-panel">
+                <div class="brand">
+                    <img src="/static/logo.png" alt="Komo Logo" class="brand-logo">
+                    <h2>Komo</h2>
+                </div>
+                <div class="user-info">
+                    <p>Logged in as: <span id="display-username" class="neon-text"></span></p>
+                </div>
+                
+                <div class="upload-section">
+                    <h3>Document Upload</h3>
+                    <div class="file-upload">
+                        <label for="pdf-upload" class="upload-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Choose PDF</span>
+                        </label>
+                        <input type="file" id="pdf-upload" accept=".pdf" onchange="uploadPDF()">
+                    </div>
+                    <div id="upload-status" class="status-text"></div>
+                </div>
+
+                <div class="history-section mt-auto">
+                    <h3>Recent Chats</h3>
+                    <div class="history-list" id="history-list">
+                        <!-- History items will appear here -->
+                        <div class="history-item">
+                            <i class="fa-regular fa-message"></i>
+                            <span>Current Session</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="chat-header glass-panel">
+                    <h3>Chat Interface</h3>
+                    <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                        <div class="voice-toggle">
+                            <label for="auto-read">Auto-Read</label>
+                            <input type="checkbox" id="auto-read" checked>
+                        </div>
+                        <button class="icon-btn" onclick="stopAudio()" title="Stop Audio" style="color: #ff9f43;">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                        </button>
+                        <button class="icon-btn danger-icon" onclick="logout()" title="Logout" style="color: var(--error);">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-box glass-panel" id="chat-box">
+                    <div class="message system">
+                        <div class="bubble">Welcome to Komo AI! Please upload a PDF from the sidebar to get started.</div>
+                    </div>
+                </div>
+                
+                <div class="input-area glass-panel">
+                    <button id="mic-btn" class="icon-btn" onclick="toggleRecording()" title="Click to Speak">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="chat-input" placeholder="Type your message or use the mic..." onkeypress="handleEnter(event)">
+                    <button class="icon-btn send-btn" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
